@@ -22,3 +22,11 @@ Thành trì phòng thủ     Never Miss              STEADY                   FI
 Mật mã cổ               Distant Skyline         CITY LIGHTS              SIDEWALK STRUT
 Thành phố nhộn nhịp     Schmoovin               (lọc nhẹ)                Schmoovin
 Trận chiến với Rồng     Cloak of Darkness       STAGE 1                  STAGE 2 / STAGE 3
+
+Máy chiếu THANG ARENA (từ bản 1.22), gói 2026-q1/q2/q3:
+Bước của trận            Bài                         Tệp
+Phòng chờ, đếm ngược     Super Retro Lounge          super-retro-lounge
+Trả lời câu hỏi          Crushing It                 crushing-it-smoov; sắp hết giờ: crushing-it-rough (nhanh 6%)
+Công bố đáp án           Sunburn                     sunburn-beach-house
+Bảng xếp hạng            Sunburn                     sunburn-spf-3000
+Bục vinh quang           Have A Great Summer         have-a-great-summer-pool-party
