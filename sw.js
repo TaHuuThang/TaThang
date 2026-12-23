@@ -3,7 +3,7 @@
 //  • Trang: lấy bản mới qua mạng; mạng treo quá 4 giây hoặc mất mạng thì mở bản đã lưu (lần tải sau tự cập nhật).
 //  • Nhạc nền: lưu sau lần nghe đầu, lần sau không phải tải lại.
 // Gỡ khẩn cấp: thay tệp này bằng bản chỉ gọi self.registration.unregister() rồi đưa lên.
-const BUILD = '1.24.0-0788e71ea8';
+const BUILD = '1.25.0-b5c1ebad75';
 const SHELL = 'tms-shell-v1';
 const MEDIA = `tms-media-${BUILD}`;
 const PAGE_WAIT_MS = 4000;
