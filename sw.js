@@ -1,9 +1,9 @@
 // THANG MATH STUDIO — service worker (1.21): giữ bản trang để mở được khi Wi-Fi lớp chập chờn.
-// Chỉ đụng tới tệp cùng trang (index.html, nhac/*.ogg, anh/*.webp). Mọi yêu cầu tới máy chủ THANG ARENA (Supabase) đi thẳng, không qua đây.
+// Chỉ đụng tới tệp cùng trang (index.html, nhac/*.ogg, anh/*.webp, nhanvat/*.webp). Mọi yêu cầu tới máy chủ THANG ARENA (Supabase) đi thẳng, không qua đây.
 //  • Trang: lấy bản mới qua mạng; mạng treo quá 4 giây hoặc mất mạng thì mở bản đã lưu (lần tải sau tự cập nhật).
 //  • Nhạc nền: lưu sau lần nghe đầu, lần sau không phải tải lại.
 // Gỡ khẩn cấp: thay tệp này bằng bản chỉ gọi self.registration.unregister() rồi đưa lên.
-const BUILD = '1.23.0-c9f95f161e';
+const BUILD = '1.24.0-0788e71ea8';
 const SHELL = 'tms-shell-v1';
 const MEDIA = `tms-media-${BUILD}`;
 const PAGE_WAIT_MS = 4000;
@@ -67,7 +67,7 @@ self.addEventListener('fetch', (event) => {
   if (!url.pathname.startsWith(scopePath)) return;
   if (req.mode === 'navigate') {
     event.respondWith(page(event));
-  } else if (/\/(nhac\/[^/]+\.ogg|anh\/[^/]+\.webp)$/i.test(url.pathname)) {
+  } else if (/\/(nhac\/[^/]+\.ogg|anh\/[^/]+\.webp|nhanvat\/[^/]+\.webp)$/i.test(url.pathname)) {
     event.respondWith(media(event));
   }
 });
