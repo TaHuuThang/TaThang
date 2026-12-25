@@ -197,7 +197,7 @@ function veTL() {
   const ds = (q ? nhom.flatMap(n => C.taiLieu[n].map(t => ({ ...t, mota: `${n}: ${t.mota}` }))).filter(t => khongDau(t.ten + ' ' + t.mota).includes(q)) : C.taiLieu[tab] || []).filter(t => !lop || t.lop === lop);
   $('ds-them').hidden = moHet || ds.length <= TOI_DA; $('ds-them').textContent = `Xem tất cả ${ds.length} mục`;
   $('khoa').hidden = !ds.some(t => /claude\.ai|drive\.google/.test(t.link));
-  $('ds').innerHTML = (moHet ? ds : ds.slice(0, TOI_DA)).map(t => `<a class="tl" ${lk(t.link)}><i>${E(t.lop)}</i><span><b><span class="an">Lớp ${E(t.lop)}: </span>${E(t.ten)}</b><small class="mo nho">${E(t.mota)}</small></span>${I('ra')}</a>`).join('') || `<p class="mo" style="padding:28px 0">${q ? 'Không tìm thấy. Thử từ khóa ngắn hơn hoặc chọn lại lớp.' : `Chưa có mục nào cho lớp ${lop}. Thử chọn lớp khác hoặc tab khác.`}</p>`;
+  $('ds').innerHTML = (moHet ? ds : ds.slice(0, TOI_DA)).map(t => `<a class="tl" ${lk(t.link)}><i>${E(t.lop)}</i><span><b><span class="an">Lớp ${E(t.lop)}: </span>${E(t.ten)}</b><small class="mo nho">${E(t.mota)}${/\.pdf$/.test(t.link) ? ', PDF' : ''}</small></span>${I('ra')}</a>`).join('') || `<p class="mo" style="padding:28px 0">${q ? 'Không tìm thấy. Thử từ khóa ngắn hơn hoặc chọn lại lớp.' : `Chưa có mục nào cho lớp ${lop}. Thử chọn lớp khác hoặc tab khác.`}</p>`;
 }
 const chonTab = n => { tab = n; moHet = false; veTL() };
 nhom.forEach((n,i) => { $('tab-' + i).onclick = () => chonTab(n); $('tab-' + i).onkeydown = e => { const h = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (h) { const j = (i + h + nhom.length) % nhom.length; chonTab(nhom[j]); $('tab-' + j).focus() } } });

@@ -70,17 +70,18 @@ const DATA_CONFIG = {
   ],
 
   // ---------- TÀI LIỆU TOÁN (lop: 6, 7, 8 hoặc 9) ----------
+  // Thêm phiếu mới: tải file PDF vào thư mục tai-lieu/ rồi ghi link: "tai-lieu/ten-file.pdf". File trong đó ai có link cũng xem được.
   taiLieu: {
     "Đề ôn tập (6–9)": [
-      { lop: 8, ten: "Phiếu ôn tập kiểm tra 15 phút", mota: "Toán 8", link: "https://claude.ai/artifact/NNqhSjzzhPBrPL2cY9ZPNL" },
-      { lop: 8, ten: "Đề thi thử HSG Toán bằng tiếng Anh", mota: "Đề số 1", link: "https://claude.ai/artifact/QkokS82x9o1mVDe3UvaDiz" }
+      { lop: 8, ten: "Phiếu ôn tập kiểm tra 15 phút", mota: "Toán 8", link: "tai-lieu/toan8-on-tap-15-phut.pdf" },
+      { lop: 8, ten: "Đề thi thử HSG Toán bằng tiếng Anh", mota: "Đề số 1", link: "tai-lieu/toan8-hsg-tieng-anh-de-1.pdf" }
     ],
     "Phiếu bài tập": [
-      { lop: 7, ten: "Ba trường hợp bằng nhau của tam giác", mota: "Hình học 7", link: "https://claude.ai/artifact/VWkkQDXM52dvDJqLiZ7BAf" },
-      { lop: 8, ten: "7 hằng đẳng thức đáng nhớ", mota: "Đại số 8", link: "https://claude.ai/artifact/Y1PnKsZ14fwDNWECwPXESM" },
-      { lop: 8, ten: "Phân tích đa thức thành nhân tử", mota: "Đại số 8", link: "https://claude.ai/artifact/ANrQQy5wiyrDWTVLo3HQFt" },
-      { lop: 8, ten: "Định lí Thalès trong tam giác", mota: "Hình học 8", link: "https://claude.ai/artifact/FNKCnYMLFvf5jo3UUZuDri" },
-      { lop: 9, ten: "Phương trình bậc hai, ứng dụng định lí Viète", mota: "Đại số 9", link: "https://claude.ai/artifact/2XTiRRNVPbZtrXyW3w5cbq" }
+      { lop: 7, ten: "Ba trường hợp bằng nhau của tam giác", mota: "Hình học 7", link: "tai-lieu/toan7-ba-truong-hop-bang-nhau.pdf" },
+      { lop: 8, ten: "7 hằng đẳng thức đáng nhớ", mota: "Đại số 8", link: "tai-lieu/toan8-7-hang-dang-thuc.pdf" },
+      { lop: 8, ten: "Phân tích đa thức thành nhân tử", mota: "Đại số 8", link: "tai-lieu/toan8-phan-tich-da-thuc.pdf" },
+      { lop: 8, ten: "Định lí Thalès trong tam giác", mota: "Hình học 8", link: "tai-lieu/toan8-dinh-li-thales.pdf" },
+      { lop: 9, ten: "Phương trình bậc hai, ứng dụng định lí Viète", mota: "Đại số 9", link: "tai-lieu/toan9-phuong-trinh-bac-hai-viete.pdf" }
     ],
     "KHBG": [
       { lop: 7, ten: "Thứ tự thực hiện phép tính", mota: "Tiết 12, 13, Bài 4", link: "https://drive.google.com/file/d/1V80xWAKB1efmazg-AwUyFgfSjItv_JlG/view" },

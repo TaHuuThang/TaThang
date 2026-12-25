@@ -15,6 +15,7 @@ Chỉ mở **`du-lieu.js`**, sửa chữ giữa hai dấu `" "`, lưu lại. M�
 | Tiến độ cao học | `caoHoc.phanTram`, `chang` |
 | Lịch đấu | `lichDau` |
 | YouTube, email | `mangXaHoi` |
+| Phiếu, đề PDF (tải vào `tai-lieu/`) | `taiLieu` |
 | Dấu mốc | `hanhTrinh` |
 | Từ tiếng Anh (30 bộ, mỗi bộ 3 từ, mỗi ngày một bộ) | `tiengAnh.tuVung` |
 
@@ -36,7 +37,7 @@ Sửa tệp .css hoặc .js thì đổi luôn số `?v=...` của tệp đó (tr
 
 ## Việc nên làm tiếp
 1. Thử trên iPhone và iPad thật: phát nhạc khi khóa màn hình, kéo bản đồ, mở Messenger. (Đã thử trên lõi WebKit 2.52: hiển thị, chuyển trang và phát nhạc đều chạy.)
-2. Mở quyền xem 7 phiếu, đề và 14 KHBG, hoặc ẩn những mục chưa mở.
+2. 7 phiếu và đề đã công khai dạng PDF. 14 KHBG vẫn là link Drive riêng: chờ chủ trang quyết định công khai hay ẩn. Trước khi đăng tài liệu mới, kiểm tra tên học sinh, đáp án và link ẩn trong PDF.
 3. Điền dữ liệu còn trống trong bảng trên.
 4. Thêm video bài giảng vào `taiLieu`, thêm chế độ trình chiếu cho các trò chơi (gắn `data-chieu="id-khối"` vào một nút là chạy).
 
