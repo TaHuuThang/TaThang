@@ -76,7 +76,7 @@ document.addEventListener('click', e => {
   if (location.hash.slice(1) !== h.slice(1)) history.pushState(null, '', h === '#' ? location.pathname + location.search : h);
   mo(...d);
 });
-let tro = null; const taiTro = () => tro ||= new Promise((ok, loi) => { const s = document.createElement('script'); s.src = 'tro-choi.js?v=cddcb61b'; s.onload = () => ok(window.TRO_CHOI); s.onerror = () => { tro = null; s.remove(); loi() }; document.head.append(s) });
+let tro = null; const taiTro = () => tro ||= new Promise((ok, loi) => { const s = document.createElement('script'); s.src = 'tro-choi.js?v=6143c6f7'; s.onload = () => ok(window.TRO_CHOI); s.onerror = () => { tro = null; s.remove(); loi() }; document.head.append(s) });
 const KHO = { $, $$, E, kho, it, toast, thuong, mau, chonNut };
 const daGhe = kho.doc('tht-ghe') || [];
 function vaoKG(k) {

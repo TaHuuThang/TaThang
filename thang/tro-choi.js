@@ -139,10 +139,10 @@ const px = a => W/2 + (a - cx) * u, py = b => Hh/2 - (b - cy) * u, vx = p => cx 
 const nghiem = (f, a, b) => { const r = [], n = 900, s = (b - a) / n; let l = a, fl = f(a);
   for (let i = 1; i <= n + 1; i++) { const m = a + s * i, fm = f(m);
     if (Math.abs(fl) < 1e-12) r.push(l);
-    else if (fl * fm < 0 && Math.abs(fm) >= 1e-12) { let p = l, q = m, fp = fl; for (let k = 0; k < 50; k++) { const g = (p + q) / 2, fg = f(g); if (fp * fg <= 0) q = g; else { p = g; fp = fg } } if (Math.abs(f(p)) < 1e-4 * (1 + Math.abs(fl) + Math.abs(fm))) r.push((p + q) / 2) }
+    else if (fl * fm < 0 && Math.abs(fm) >= 1e-12) { let p = l, q = m, fp = fl; for (let k = 0; k < 50; k++) { const g = (p + q) / 2, fg = f(g); if (fp * fg <= 0) q = g; else { p = g; fp = fg } } if (Math.abs(f(p)) < 1e-6 * (1 + Math.min(Math.abs(fl), Math.abs(fm)))) r.push((p + q) / 2) }
     else if (isFinite(fl) !== isFinite(fm)) { let p = isFinite(fl) ? l : m, q = isFinite(fl) ? m : l; for (let k = 0; k < 60; k++) { const g = (p + q) / 2; if (isFinite(f(g))) p = g; else q = g } if (Math.abs(f(p)) < 1e-5) r.push(p) }
     l = m; fl = fm }
-  for (let i = 1; i < n; i++) { const m = a + s * i, g = z => Math.abs(f(z)); if (g(m) <= g(m - s) && g(m) <= g(m + s) && f(m - s) * f(m + s) > 0) { let p = m - s, q = m + s; for (let k = 0; k < 60; k++) { const v = p + (q - p) / 3, w = q - (q - p) / 3; if (g(v) < g(w)) q = w; else p = v } if (g(p) < 1e-7) r.push(p) } }
+  for (let i = 1; i < n; i++) { const m = a + s * i, g = z => Math.abs(f(z)); if (g(m) <= g(m - s) * (1 + 1e-9) && g(m) <= g(m + s) * (1 + 1e-9) && f(m - s) * f(m + s) > 0) { let p = m - s, q = m + s; for (let k = 0; k < 60; k++) { const v = p + (q - p) / 3, w = q - (q - p) / 3; if (g(v) < g(w)) q = w; else p = v } if (g(p) < 1e-7) r.push(p) } }
   r.sort((p, q) => p - q); return r.filter((v, i) => !i || v - r[i-1] > 1e-3) };
 function ve() {
   const r = c.getBoundingClientRect(); if (!r.width) return; d = Math.min(2, devicePixelRatio || 1); W = r.width; Hh = r.height; if (c.width !== Math.round(W * d)) { c.width = Math.round(W * d); c.height = Math.round(Hh * d) } x.setTransform(d, 0, 0, d, 0, 0);
@@ -156,7 +156,7 @@ function ve() {
   if (ro !== null) { x.setLineDash([4, 5]); x.lineWidth = 1.5; x.strokeStyle = mo; x.beginPath(); x.moveTo(px(ro), 0); x.lineTo(px(ro), Hh); x.stroke(); x.setLineDash([]); ham.forEach((f, i) => { if (!f || !isFinite(f(ro))) return; const v = f(ro), t = `(${so(ro)}; ${so(v)})`; x.beginPath(); x.arc(px(ro), py(v), 6, 0, 7); x.fillStyle = MAU[i]; x.fill(); const w = x.measureText(t).width + 14, p = px(ro) + w + 16 > W ? px(ro) - w - 10 : px(ro) + 10, q = Math.max(4, py(v) - 32); x.fillStyle = MAU[i]; x.fillRect(p, q, w, 24); x.fillStyle = i === 1 ? '#060913' : '#060913'; x.textAlign = 'left'; x.fillText(t, p + 7, q + 17) }) }
 }
 function tinh() {
-  const a = vx(0), b = vx(W || 600); diem = []; const D = []; ham.forEach((f, i) => { if (!f) return; const n = nghiem(f, a, b).slice(0, 8), o = f(0); n.forEach(v => diem.push([v, 0])); if (isFinite(o)) diem.push([0, o]);
+  const k = c.getBoundingClientRect(); if (!k.width) return; W = k.width; Hh = k.height; const a = vx(0), b = vx(W); diem = []; const D = []; ham.forEach((f, i) => { if (!f) return; const n = nghiem(f, a, b).slice(0, 8), o = f(0); n.forEach(v => diem.push([v, 0])); if (isFinite(o)) diem.push([0, o]);
     D.push(`<li><b style="color:var(--dam)">Hàm ${i + 1}</b><br>${n.length ? `cắt Ox tại x ${n.length > 1 ? '∈ {' + n.map(so).join('; ') + '}' : '= ' + so(n[0])}` : 'không cắt Ox trong khung nhìn'}${isFinite(o) ? `, cắt Oy tại y = ${so(o)}` : ''}</li>`) });
   for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) if (ham[i] && ham[j]) { const n = nghiem(z => ham[i](z) - ham[j](z), a, b).slice(0, 8); n.forEach(v => diem.push([v, ham[i](v)])); D.push(`<li><b style="color:var(--dam)">Hàm ${i + 1} và ${j + 1}</b><br>${n.length ? 'gặp nhau tại ' + n.map(v => `(${so(v)}; ${so(ham[i](v))})`).join(', ') : 'không gặp nhau trong khung nhìn'}</li>`) }
   $('dt-kq').innerHTML = D.join(''); ve();
