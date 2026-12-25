@@ -18,7 +18,7 @@ Chỉ mở **`du-lieu.js`**, sửa chữ giữa hai dấu `" "`, lưu lại. M�
 | YouTube, email | `mangXaHoi` |
 | Phiếu, đề PDF (tải vào `tai-lieu/`) | `taiLieu` |
 | Dấu mốc | `hanhTrinh` |
-| Từ tiếng Anh (30 bộ, mỗi bộ 3 từ, mỗi ngày một bộ) | `tiengAnh.tuVung` |
+| Từ tiếng Anh (20 bộ, mỗi bộ 10 từ, mỗi ngày một bộ) | `tiengAnh.tuVung` |
 
 ## Các tệp
 - `index.html`: khung 9 không gian, biểu tượng, SEO.
