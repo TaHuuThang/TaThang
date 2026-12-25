@@ -26,6 +26,7 @@ const HH = [
  { k:'hat-trick', ten:'Hat-trick', cach:'Ghi 3 bàn liên tiếp với 3 đường bóng khác nhau', h:'#74D3AE', i:'tro', toi:'sut-phat' }, { k:'nhanh', ten:'Tia chớp', cach:'Đúng 15 câu trong 60 giây', h:'#FF9F68', i:'dhho', toi:'tro-60' },
  { k:'toa-do', ten:'Thợ săn tọa độ', cach:'Trúng đủ 10 điểm', h:'#A5DB72', i:'tim', toi:'tro-td' }, { k:'may-hoc', ten:'Người dạy máy', cach:'Dạy máy chia đúng mọi điểm', h:'#7FB2FF', i:'toan', toi:'ai' },
  { k:'nghe', ten:'Tai thính', cach:'Nghe trọn một bài', h:'#FF7C98', i:'nhac', toi:'am-nhac' }, { k:'cham', ten:'Chăm chỉ', cach:'Đánh dấu một ngày học tiếng Anh', h:'#F2B9D5', i:'anh', toi:'k-ta' },
+ { k:'ve-do-thi', ten:'Họa sĩ hàm số', cach:'Vẽ một đồ thị của riêng bạn', h:'#C9D36A', i:'toan', toi:'k-dt' }, { k:'can', ten:'Tay cân vàng', cach:'Cân xong 5 phương trình', h:'#EDBB00', i:'dau', toi:'tro-can' }, { k:'cule', ten:'Culé chính hiệu', cach:'Đúng cả 8 câu đố bóng đá', h:'#F0708F', i:'dau', toi:'do-vui' },
  { k:'lan-toa', ten:'Lan tỏa', cach:'Chia sẻ trang này', h:'#66D5E8', i:'chia', toi:'qr' } ];
 const coHH = kho.doc('tht-hh') || {};
 function veHH() {
@@ -73,12 +74,12 @@ document.addEventListener('click', e => {
   if (location.hash.slice(1) !== h.slice(1)) history.pushState(null, '', h === '#' ? location.pathname + location.search : h);
   mo(...d);
 });
-let tro = null; const taiTro = () => tro ||= new Promise((ok, loi) => { const s = document.createElement('script'); s.src = 'tro-choi.js?v=788c0682'; s.onload = () => ok(window.TRO_CHOI); s.onerror = () => { tro = null; s.remove(); loi() }; document.head.append(s) });
+let tro = null; const taiTro = () => tro ||= new Promise((ok, loi) => { const s = document.createElement('script'); s.src = 'tro-choi.js?v=4e9d94eb'; s.onload = () => ok(window.TRO_CHOI); s.onerror = () => { tro = null; s.remove(); loi() }; document.head.append(s) });
 const KHO = { $, $$, E, kho, it, toast, thuong, mau, chonNut };
 const daGhe = kho.doc('tht-ghe') || [];
 function vaoKG(k) {
   if (k && !daGhe.includes(k)) { daGhe.push(k); kho.ghi('tht-ghe', daGhe); if (daGhe.length === 9) setTimeout(() => thuong('du-hanh'), 900) }
-  if (k === 'dau-truong' || k === 'xuong') taiTro().then(t => t(k, KHO)).catch(() => toast('Mất mạng, trò chơi chưa tải được. Tải lại trang để thử lại.'));
+  if (['dau-truong','xuong','thang-sensei','bong-da'].includes(k)) taiTro().then(t => t(k, KHO)).catch(() => toast('Mất mạng, phần tương tác chưa tải được. Tải lại trang để thử lại.'));
   if (k === 'xuong') layGit(); if (k === 'am-nhac') { chonBia(); veDS(); veSongAm() } if (k === '') { veSong(); datMT() }
   chayMT(); chayHinh();
 }
@@ -289,7 +290,7 @@ function phat(b) {
   if (moi) { A.src = b.src; nghe = 0; if (!b.may) kho.ghi('tht-bai', b.ma); docSong(b); veBia($('mini').querySelector('canvas'), b); $('mini-ten').textContent = b.ten; $('mini-ng').textContent = b.nguoi; chonBia();
     if ('mediaSession' in navigator) { const c = document.createElement('canvas'); c.width = c.height = 512; veBia(c, b); try { navigator.mediaSession.metadata = new MediaMetadata({ title: b.ten, artist: b.nguoi, album: b.album, artwork: [{ src: c.toDataURL('image/png'), sizes: '512x512', type: 'image/png' }] }) } catch {} } }
   $('mini').hidden = false; document.body.classList.add('co-mini');
-  A.play().catch(e => { if (e.name !== 'AbortError') toast(b.may ? 'Trình duyệt không đọc được định dạng này' : 'Chưa phát được bài này. Kiểm tra mạng rồi thử lại.') });
+  A.play().catch(e => { if (e.name === 'AbortError') return; NH.chay = false; A.removeAttribute('src'); veNut(); toast(b.may ? 'Trình duyệt không đọc được định dạng này' : 'Chưa phát được bài này. Kiểm tra mạng rồi thử lại.') });
 }
 const hang0 = () => { const d = PL[NH.pl][1](); return d.length ? d : NH.ds };
 function nhay(h, tuDong) { const d = hang0(), i = d.indexOf(NH.bai); let j; if (NH.tron && d.length > 1) do j = Math.floor(Math.random() * d.length); while (j === i); else j = (i + h + d.length) % d.length; if (i < 0) j = 0; if (d[j] === NH.bai) A.currentTime = 0; phat(d[j]) }
@@ -387,7 +388,7 @@ $('chia').onclick = async () => { const u = location.origin + location.pathname;
 
 /* ───── Tìm nhanh ───── */
 let oTN = 0;
-const MUC = [ ...KG.map(x => ({ t: x.ten, m: x.mota, a: `href="#${x.k}"`, i: HTinh(x.k) })), ...[['Sút phạt parabol','sut-phat'],['60 giây tính nhanh','tro-60'],['Săn tọa độ','tro-td'],['Vào phòng bằng mã PIN','vao']].map(x => ({ t: x[0], m: 'Thang Arena', a: `href="#${x[1]}"`, i: I('tro') })), ...[['Đếm ngược và gọi tên','k-cc'],['Từ tiếng Anh hôm nay','k-ta'],['Bảng tin lớp 8A2','k-8a2']].map(x => ({ t: x[0], m: 'Thang Sensei', a: `href="#${x[1]}"`, i: I('lop') })), { t: 'Dạy máy vẽ đường thẳng', m: 'My Workspace, AI', a: 'href="#ai"', i: I('toan') },
+const MUC = [ ...KG.map(x => ({ t: x.ten, m: x.mota, a: `href="#${x.k}"`, i: HTinh(x.k) })), ...[['Sút phạt parabol','sut-phat'],['60 giây tính nhanh','tro-60'],['Săn tọa độ','tro-td'],['Cân phương trình','tro-can'],['Vào phòng bằng mã PIN','vao']].map(x => ({ t: x[0], m: 'Thang Arena', a: `href="#${x[1]}"`, i: I('tro') })), ...[['Vẽ đồ thị hàm số','k-dt'],['Đếm ngược và gọi tên','k-cc'],['Từ tiếng Anh hôm nay','k-ta'],['Bảng tin lớp 8A2','k-8a2']].map(x => ({ t: x[0], m: 'Thang Sensei', a: `href="#${x[1]}"`, i: I('lop') })), { t: 'Đố vui bóng đá', m: 'Football Universe', a: 'href="#do-vui"', i: I('dau') }, { t: 'Dạy máy vẽ đường thẳng', m: 'My Workspace, AI', a: 'href="#ai"', i: I('toan') },
  ...C.webCuaMinh.map(w => ({ t: w.ten, m: 'Mở web', a: lk(w.link), i: I('ra') })), ...nhom.flatMap(n => C.taiLieu[n].map(t => ({ t: t.ten, m: `${n}, lớp ${t.lop}. ${t.mota}`, a: lk(t.link), i: I('toan') }))), ...NH.ds.map(b => ({ t: b.ten, m: `Phát nhạc, ${b.nguoi}`, b, i: I('phat') })) ];
 let loc = [];
 function veTN() {
@@ -402,4 +403,5 @@ $('tn').onkeydown = e => { const h = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (h
 addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); moTN() } else if (e.key === '/' && !e.target.closest('input,textarea,dialog')) { e.preventDefault(); moTN() } });
 
 theoHash(); veNut();
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
