@@ -39,7 +39,7 @@ Sửa tệp .css hoặc .js thì đổi luôn số `?v=...` của tệp đó (tr
 1. Thử trên iPhone và iPad thật: phát nhạc khi khóa màn hình, kéo bản đồ, mở Messenger. (Đã thử trên lõi WebKit 2.52: hiển thị, chuyển trang và phát nhạc đều chạy.)
 2. 7 phiếu và đề đã công khai dạng PDF. 14 KHBG vẫn là link Drive riêng: chờ chủ trang quyết định công khai hay ẩn. Trước khi đăng tài liệu mới, kiểm tra tên học sinh, đáp án và link ẩn trong PDF.
 3. Điền dữ liệu còn trống trong bảng trên.
-4. Thêm video bài giảng vào `taiLieu`, thêm chế độ trình chiếu cho các trò chơi (gắn `data-chieu="id-khối"` vào một nút là chạy).
+4. Thêm video bài giảng vào `taiLieu`. Muốn thêm trình chiếu cho khối mới: gắn `data-chieu="id-khối"` vào một nút.
 
 ## Prompt cho phiên sau
 > Tiếp tục nâng cấp trang https://tahuuthang.github.io/TaThang/thang/ (kho TaHuuThang/TaThang, thư mục thang/). Đọc thang/BAN-GIAO.md trước, giữ các quy tắc trong đó, rồi làm lần lượt mục "Việc nên làm tiếp". Tự kiểm tra ở cỡ điện thoại, máy tính bảng, máy tính với cả hai nền, sau đó đưa lên GitHub và cập nhật lại tệp bàn giao.

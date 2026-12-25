@@ -9,6 +9,7 @@ const khoaNgay = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0
 const luiNgay = n => { const d = new Date(); d.setDate(d.getDate() - n); return d };
 const it = matchMedia('(prefers-reduced-motion:reduce)');
 const khongDau = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+const tronDs = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]] } return a };
 const chonNut = (g, b) => $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b));
 let hen; const toast = t => { $('toast').textContent = t; $('toast').classList.add('bat'); clearTimeout(hen); hen = setTimeout(() => $('toast').classList.remove('bat'), 2600) };
 const chep = async s => { try { await navigator.clipboard.writeText(s); return true } catch { const t = document.createElement('textarea'); t.value = s; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand('copy') } catch {} t.remove(); return ok } };
@@ -231,7 +232,6 @@ function veTu() {
 veTu(); $('tu').onclick = e => { const b = e.target.closest('[data-n]'); if (b) noi(b.dataset.n) };
 $('tu-truoc').onclick = () => { boDang = (boDang + bo.length - 1) % bo.length; veTu() }; $('tu-sau').onclick = () => { boDang = (boDang + 1) % bo.length; veTu() };
 /* Ôn 10 từ: ưu tiên từ đã sai lần trước */
-const tronDs = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]] } return a };
 function onTu() {
   const all = bo.flat(), sai0 = kho.doc('tht-tusai') || [], kho0 = all.filter(t => sai0.includes(t.tu)), ds = tronDs([...tronDs(kho0).slice(0, 5), ...tronDs(all.filter(t => !sai0.includes(t.tu)))].slice(0, 10)); let i = 0, d = 0, sai = new Set(sai0);
   const dong = () => { $('on').hidden = true; $('tu-hop').hidden = false; $('on-nut').focus() };
@@ -255,7 +255,7 @@ $$('[data-chieu]').forEach(b => b.onclick = () => {
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && dangChieu) thoatChieu() }); document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) thoatChieu() });
 /* Công cụ trên lớp */
-$$('#cc-chon button').forEach(b => b.onclick = () => { chonNut($('cc-chon'), b); ['cc-gio','cc-ten'].forEach(x => $(x).hidden = x !== b.dataset.c) });
+$$('#cc-chon button').forEach(b => b.onclick = () => { chonNut($('cc-chon'), b); ['cc-gio','cc-ten','cc-nhom','cc-diem'].forEach(x => $(x).hidden = x !== b.dataset.c); if (b.dataset.c === 'cc-nhom') ttNhom() });
 let gTong = 300, gCon = 300e3, gHet = 0, gId = 0, amCtx = null;
 const veGio = () => { const s = Math.ceil(gCon / 1000); $('gio').textContent = `${String(Math.floor(s / 60)).padStart(2,'0')}:${String(s % 60).padStart(2,'0')}`; $('gio').classList.toggle('het', s <= 10 && s < gTong) };
 const dungGio = () => { clearInterval(gId); gId = 0; $('gio-chay').textContent = gCon > 0 && gCon < gTong * 1000 ? 'Tiếp tục' : 'Bắt đầu' };
@@ -278,6 +278,23 @@ $('ten-goi').onclick = () => {
   const ai = con[Math.floor(Math.random() * con.length)]; daGoi.push(ai[1]); let n = it.matches ? 0 : 12; $('ten-goi').disabled = true;
   const q = () => { if (n-- > 0) { $('ten-ra').textContent = ds[Math.floor(Math.random() * ds.length)][0]; setTimeout(q, 40 + (12 - n) * 9) } else { $('ten-ra').textContent = ai[0]; $('ten-goi').disabled = false } }; q();
 };
+/* Chia nhóm: dùng chung danh sách tên với mục Gọi tên */
+const dsTen = () => $('ten-ds').value.split('\n').map(x => x.trim()).filter(Boolean); let soNhom = 4, nhomRa = [];
+const ttNhom = () => { const n = dsTen().length; $('nh-so').textContent = soNhom; $('nh-tt').textContent = n ? `Có ${n} tên, mỗi nhóm ${n % soNhom ? `${Math.floor(n / soNhom)} đến ${Math.ceil(n / soNhom)}` : n / soNhom} bạn.` : 'Chưa có tên nào. Bấm Sửa danh sách tên để nhập.' };
+const veNhom = () => { $('nh-ra').innerHTML = nhomRa.map((g, i) => `<section><h3>Nhóm ${i + 1}</h3><ul>${g.map(t => `<li>${E(t)}</li>`).join('')}</ul></section>`).join(''); $('nh-chep').hidden = !nhomRa.length };
+const doiNhom = h => { soNhom = Math.min(12, Math.max(2, soNhom + h)); nhomRa = []; ttNhom(); veNhom() }; $('nh-bot').onclick = () => doiNhom(-1); $('nh-them').onclick = () => doiNhom(1);
+$('nh-sua').onclick = () => { $('cc-chon').querySelector('[data-c=cc-ten]').click(); $('ten-ds').focus() };
+$('nh-chia').onclick = () => { const d = tronDs(dsTen()); if (!d.length) return $('nh-sua').click(); if (d.length < soNhom) return toast(`Chỉ có ${d.length} tên, hãy bớt số nhóm`); nhomRa = Array.from({ length: soNhom }, (_, i) => d.filter((_, j) => j % soNhom === i)); veNhom() };
+$('nh-chep').onclick = async () => toast(await chep(nhomRa.map((g, i) => `Nhóm ${i + 1}: ${g.join(', ')}`).join('\n')) ? 'Đã chép danh sách nhóm' : 'Chưa chép được');
+/* Bảng điểm: lưu trên máy này nên tải lại trang vẫn còn */
+const MD = ['#F5C542','#7FB2FF','#FF7C98','#4FD6A5','#FFA05F','#C9A6FF']; let BD = kho.doc('tht-diem') || [{ t: 'Đội 1', d: 0 }, { t: 'Đội 2', d: 0 }];
+const luuBD = () => kho.ghi('tht-diem', BD), dauBD = () => { const m = Math.max(...BD.map(x => x.d)); $$('#bd-ds>div').forEach((e, i) => { e.classList.toggle('nhat', m > 0 && BD[i].d === m); e.querySelector('output').textContent = BD[i].d }) };
+function veBD() {
+  $('bd-ds').innerHTML = BD.map((x, i) => `<div style="--d:${MD[i]}"><input type="text" value="${E(x.t)}" maxlength="20" aria-label="Tên đội ${i + 1}" data-i="${i}"><output aria-label="Điểm ${E(x.t)}"></output><p>${[-1, 1, 5].map(n => `<button type="button" data-i="${i}" data-n="${n}" aria-label="${n < 0 ? 'Trừ 1' : 'Cộng ' + n} điểm cho đội ${i + 1}">${n < 0 ? '−1' : '+' + n}</button>`).join('')}</p></div>`).join(''); dauBD(); $('bd-them').disabled = BD.length > 5; $('bd-bot').disabled = BD.length < 3;
+}
+veBD(); $('bd-ds').onclick = e => { const b = e.target.closest('[data-n]'); if (b) { BD[b.dataset.i].d += +b.dataset.n; luuBD(); dauBD() } }; $('bd-ds').oninput = e => { if (e.target.dataset.i) { BD[e.target.dataset.i].t = e.target.value; luuBD() } };
+$('bd-them').onclick = () => { BD.push({ t: `Đội ${BD.length + 1}`, d: 0 }); luuBD(); veBD() }; $('bd-bot').onclick = () => { BD.pop(); luuBD(); veBD() };
+let diemCu = null; $('bd-lai').onclick = e => { if (diemCu) { BD.forEach((x, i) => x.d = diemCu[i] || 0); diemCu = null } else { if (!BD.some(x => x.d)) return; diemCu = BD.map(x => x.d); BD.forEach(x => x.d = 0); setTimeout(() => { diemCu = null; $('bd-lai').textContent = 'Đặt về 0' }, 6000) } e.currentTarget.textContent = diemCu ? 'Hoàn tác' : 'Đặt về 0'; luuBD(); dauBD() };
 /* TikTok, kệ gợi ý */
 if (C.mangXaHoi.tiktok) { $('kenh').href = C.mangXaHoi.tiktok; $('kenh').target = '_blank'; $('kenh').rel = 'noopener' } else $('kenh').hidden = true;
 const NEN = [
@@ -420,7 +437,7 @@ $('chia').onclick = async () => { const u = location.origin + location.pathname;
 
 /* ───── Tìm nhanh ───── */
 let oTN = 0;
-const MUC = [ ...KG.map(x => ({ t: x.ten, m: x.mota, a: `href="#${x.k}"`, i: HTinh(x.k) })), ...[['Sút phạt parabol','sut-phat'],['60 giây tính nhanh','tro-60'],['Săn tọa độ','tro-td'],['Cân phương trình','tro-can'],['Hai tam giác bằng nhau','tro-tg'],['Vào phòng bằng mã PIN','vao']].map(x => ({ t: x[0], m: 'Thang Arena', a: `href="#${x[1]}"`, i: I('tro') })), ...[['Vẽ đồ thị hàm số','k-dt'],['Đếm ngược và gọi tên','k-cc'],['Từ tiếng Anh hôm nay','k-ta'],['Bảng tin lớp 8A2','k-8a2']].map(x => ({ t: x[0], m: 'Thang Sensei', a: `href="#${x[1]}"`, i: I('lop') })), { t: 'Đố vui bóng đá', m: 'Football Universe', a: 'href="#do-vui"', i: I('dau') }, { t: 'Dạy máy vẽ đường thẳng', m: 'My Workspace, AI', a: 'href="#ai"', i: I('toan') },
+const MUC = [ ...KG.map(x => ({ t: x.ten, m: x.mota, a: `href="#${x.k}"`, i: HTinh(x.k) })), ...[['Sút phạt parabol','sut-phat'],['60 giây tính nhanh','tro-60'],['Săn tọa độ','tro-td'],['Cân phương trình','tro-can'],['Hai tam giác bằng nhau','tro-tg'],['Vào phòng bằng mã PIN','vao']].map(x => ({ t: x[0], m: 'Thang Arena', a: `href="#${x[1]}"`, i: I('tro') })), ...[['Vẽ đồ thị hàm số','k-dt'],['Đếm ngược, gọi tên, chia nhóm, bảng điểm','k-cc'],['Từ tiếng Anh hôm nay','k-ta'],['Bảng tin lớp 8A2','k-8a2']].map(x => ({ t: x[0], m: 'Thang Sensei', a: `href="#${x[1]}"`, i: I('lop') })), { t: 'Đố vui bóng đá', m: 'Football Universe', a: 'href="#do-vui"', i: I('dau') }, { t: 'Dạy máy vẽ đường thẳng', m: 'My Workspace, AI', a: 'href="#ai"', i: I('toan') },
  ...C.webCuaMinh.map(w => ({ t: w.ten, m: 'Mở web', a: lk(w.link), i: I('ra') })), ...nhom.flatMap(n => C.taiLieu[n].map(t => ({ t: t.ten, m: `${n}, lớp ${t.lop}. ${t.mota}`, a: lk(t.link), i: I('toan') }))), ...NH.ds.map(b => ({ t: b.ten, m: `Phát nhạc, ${b.nguoi}`, b, i: I('phat') })) ];
 let loc = [];
 function veTN() {
