@@ -103,10 +103,23 @@ const DATA_CONFIG = {
     "Video bài giảng": []
   },
 
-  // ---------- BẢNG TIN LỚP 8A2 ----------
-  // Để trống thì khối này tự ẩn. Mẫu thời khóa biểu: "Thứ 2": ["Chào cờ", "Toán"],
+  // ---------- LỊCH DẠY TRONG TUẦN ----------
+  // Mỗi buổi ghi lớp theo thứ tự tiết 1, 2, 3, 4, 5. Tiết trống ghi "". Ngày không dạy thì bỏ dòng đó.
+  // Coi kiểm tra ghi thêm sau tên lớp: "9A3 coi KT". Có tiết chiều thì thêm: chieu: ["8A1"]
+  lichDay: {
+    tuan: "Tuần 16, từ 21/12 đến 26/12",
+    den: "2026-12-26",   // hết ngày này web tự ghi chú là lịch tuần trước
+    lich: {
+      "Thứ 2": { sang: ["8A1", "8A1", "", "8A2", "8A2"] },
+      "Thứ 4": { sang: ["7A5", "7A5", "7A4", "7A4", ""] },
+      "Thứ 5": { sang: ["", "7A5", "7A5", "7A4", "7A4"] },
+      "Thứ 6": { sang: ["8A1", "", "8A2", "", ""] },
+      "Thứ 7": { sang: ["9A3 coi KT", "8A2", "8A1", "", ""] }
+    }
+  },
+
+  // ---------- LỚP CHỦ NHIỆM 8A2: hiện ngay dưới lịch dạy, trống thì tự ẩn ----------
   lop8A2: {
-    thoiKhoaBieu: {},
     nhacViec: [],   // { han: "Thứ 2", viec: "Nộp phiếu bài tập" }
     vinhDanh: []    // { ten: "Minh Anh", lydo: "Tiến bộ môn Toán" }, chỉ ghi tên gọi
   },

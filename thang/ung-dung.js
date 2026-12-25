@@ -204,11 +204,15 @@ const chonTab = n => { tab = n; moHet = false; veTL() };
 nhom.forEach((n,i) => { $('tab-' + i).onclick = () => chonTab(n); $('tab-' + i).onkeydown = e => { const h = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (h) { const j = (i + h + nhom.length) % nhom.length; chonTab(nhom[j]); $('tab-' + j).focus() } } });
 [0,6,7,8,9].forEach(l => $('loc-' + l).onclick = () => { lop = l; moHet = false; veTL() });
 $('tim').oninput = () => { moHet = false; veTL() }; $('ds-them').onclick = () => { moHet = true; veTL() }; veTL();
-/* Lớp 8A2 */
-const L8 = C.lop8A2, coTkb = Object.keys(L8.thoiKhoaBieu).length, coTin = coTkb || L8.nhacViec.length || L8.vinhDanh.length;
-$('b-day').hidden = !coTin; $('b-trong').hidden = !!coTin; $('tkb').hidden = !coTkb; $('o-nhac').hidden = !L8.nhacViec.length; $('o-vinh').hidden = !L8.vinhDanh.length;
-const thuNay = 'Thứ ' + (new Date().getDay() + 1);
-$('tkb').innerHTML = Object.entries(L8.thoiKhoaBieu).map(([t,m]) => `<div class="${t === thuNay ? 'nay' : ''}"><b>${E(t)}${t === thuNay ? ' nay' : ''}</b><br>${m.map(E).join('<br>')}</div>`).join('');
+/* Lịch dạy trong tuần: tiết liền nhau của cùng một lớp gộp thành một dòng */
+const L8 = C.lop8A2, LD = C.lichDay, ngayD = Object.entries(LD.lich), thuNay = 'Thứ ' + (new Date().getDay() + 1);
+const gop = ds => { const o = []; (ds || []).forEach((l, i) => { if (!l) return; const c = o.at(-1); if (c && c.l === l && c.b === i) c.b = i + 1; else o.push({ l, a: i + 1, b: i + 1 }) }); return o };
+const tietD = ngayD.flatMap(([, d]) => [...(d.sang || []), ...(d.chieu || [])]).filter(Boolean);
+$('b-trong').hidden = !!ngayD.length; $('tkb').hidden = !ngayD.length; { const day = tietD.filter(l => !/coi/i.test(l)), coi = tietD.length - day.length; $('ld-tuan').textContent = [LD.tuan, day.length && `${day.length} tiết dạy, ${new Set(day).size} lớp${coi ? `, ${coi} tiết coi kiểm tra` : ''}`].filter(Boolean).join('. ') || 'Trường THCS Bạch Đằng'; }
+$('ld-cu').hidden = !ngayD.length || !LD.den || khoaNgay(new Date()) <= LD.den;
+$('b-lop').hidden = !(L8.nhacViec.length || L8.vinhDanh.length); $('o-nhac').hidden = !L8.nhacViec.length; $('o-vinh').hidden = !L8.vinhDanh.length;
+const conHan = !LD.den || khoaNgay(new Date()) <= LD.den;
+$('tkb').innerHTML = ngayD.map(([t, d]) => `<section class="${conHan && t === thuNay ? 'nay' : ''}"><h3>${E(t)}${conHan && t === thuNay ? ', hôm nay' : ''}</h3>${[['Sáng', d.sang], ['Chiều', d.chieu]].map(([b, x]) => { const g = gop(x); return g.length ? `<p class="nho">${b}</p><ul>${g.map(c => `<li><b>${E(c.l.replace(/ ?coi.*/i, ''))}${/coi/i.test(c.l) ? '<small>coi kiểm tra</small>' : ''}</b><span>tiết ${c.a}${c.b > c.a ? '–' + c.b : ''}</span></li>`).join('')}</ul>` : '' }).join('')}</section>`).join('');
 $('nhac').innerHTML = L8.nhacViec.map(n => `<li><b>${E(n.han)}</b><br><span class="mo">${E(n.viec)}</span></li>`).join('');
 $('vinh').innerHTML = L8.vinhDanh.map(n => `<li><b>${E(n.ten)}</b><br><span class="mo">${E(n.lydo)}</span></li>`).join('');
 /* Chuỗi ngày học: nhớ trên trình duyệt này */
@@ -437,7 +441,7 @@ $('chia').onclick = async () => { const u = location.origin + location.pathname;
 
 /* ───── Tìm nhanh ───── */
 let oTN = 0;
-const MUC = [ ...KG.map(x => ({ t: x.ten, m: x.mota, a: `href="#${x.k}"`, i: HTinh(x.k) })), ...[['Sút phạt parabol','sut-phat'],['60 giây tính nhanh','tro-60'],['Săn tọa độ','tro-td'],['Cân phương trình','tro-can'],['Hai tam giác bằng nhau','tro-tg'],['Vào phòng bằng mã PIN','vao']].map(x => ({ t: x[0], m: 'Thang Arena', a: `href="#${x[1]}"`, i: I('tro') })), ...[['Vẽ đồ thị hàm số','k-dt'],['Đếm ngược, gọi tên, chia nhóm, bảng điểm','k-cc'],['Từ tiếng Anh hôm nay','k-ta'],['Bảng tin lớp 8A2','k-8a2']].map(x => ({ t: x[0], m: 'Thang Sensei', a: `href="#${x[1]}"`, i: I('lop') })), { t: 'Đố vui bóng đá', m: 'Football Universe', a: 'href="#do-vui"', i: I('dau') }, { t: 'Dạy máy vẽ đường thẳng', m: 'My Workspace, AI', a: 'href="#ai"', i: I('toan') },
+const MUC = [ ...KG.map(x => ({ t: x.ten, m: x.mota, a: `href="#${x.k}"`, i: HTinh(x.k) })), ...[['Sút phạt parabol','sut-phat'],['60 giây tính nhanh','tro-60'],['Săn tọa độ','tro-td'],['Cân phương trình','tro-can'],['Hai tam giác bằng nhau','tro-tg'],['Vào phòng bằng mã PIN','vao']].map(x => ({ t: x[0], m: 'Thang Arena', a: `href="#${x[1]}"`, i: I('tro') })), ...[['Vẽ đồ thị hàm số','k-dt'],['Đếm ngược, gọi tên, chia nhóm, bảng điểm','k-cc'],['Từ tiếng Anh hôm nay','k-ta'],['Lịch dạy trong tuần','k-8a2']].map(x => ({ t: x[0], m: 'Thang Sensei', a: `href="#${x[1]}"`, i: I('lop') })), { t: 'Đố vui bóng đá', m: 'Football Universe', a: 'href="#do-vui"', i: I('dau') }, { t: 'Dạy máy vẽ đường thẳng', m: 'My Workspace, AI', a: 'href="#ai"', i: I('toan') },
  ...C.webCuaMinh.map(w => ({ t: w.ten, m: 'Mở web', a: lk(w.link), i: I('ra') })), ...nhom.flatMap(n => C.taiLieu[n].map(t => ({ t: t.ten, m: `${n}, lớp ${t.lop}. ${t.mota}`, a: lk(t.link), i: I('toan') }))), ...NH.ds.map(b => ({ t: b.ten, m: `Phát nhạc, ${b.nguoi}`, b, i: I('phat') })) ];
 let loc = [];
 function veTN() {

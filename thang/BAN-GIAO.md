@@ -11,7 +11,8 @@ Chỉ mở **`du-lieu.js`**, sửa chữ giữa hai dấu `" "`, lưu lại. M�
 | Bài hát (tải .mp3 vào `nhac/`), nghệ sĩ, Spotify | `nhac`, `ngheSi`, `spotify` |
 | Thiết bị công nghệ | `thietBi` |
 | Rank và ID game | `game` |
-| Thời khóa biểu, nhắc việc, vinh danh 8A2 | `lop8A2` |
+| Lịch dạy trong tuần | `lichDay` |
+| Nhắc việc, vinh danh 8A2 | `lop8A2` |
 | Tiến độ cao học | `caoHoc.phanTram`, `chang` |
 | Lịch đấu | `lichDau` |
 | YouTube, email | `mangXaHoi` |
