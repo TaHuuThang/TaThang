@@ -1,0 +1,42 @@
+# THANG – My Digital Universe: bàn giao
+
+Trang: https://tahuuthang.github.io/TaThang/thang/ (GitHub Pages, nhánh `main`, thư mục `thang/`). Cập nhật lần cuối: 25/12/2026.
+
+## Muốn sửa nội dung
+Chỉ mở **`du-lieu.js`**, sửa chữ giữa hai dấu `" "`, lưu lại. Mục để trống sẽ tự ẩn hoặc hiện lời nhắn. Trang thật đổi sau khoảng 1 đến 10 phút.
+
+| Muốn thêm | Sửa ở mục |
+|---|---|
+| Thành tựu | `thanhTuu` |
+| Bài hát (tải .mp3 vào `nhac/`), nghệ sĩ, Spotify | `nhac`, `ngheSi`, `spotify` |
+| Thiết bị công nghệ | `thietBi` |
+| Rank và ID game | `game` |
+| Thời khóa biểu, nhắc việc, vinh danh 8A2 | `lop8A2` |
+| Tiến độ cao học | `caoHoc.phanTram`, `chang` |
+| Lịch đấu | `lichDau` |
+| YouTube, email | `mangXaHoi` |
+| Dấu mốc | `hanhTrinh` |
+
+## Các tệp
+- `index.html`: khung 9 không gian, biểu tượng, SEO.
+- `giao-dien.css`: màu và bố cục. Mỗi không gian có một màu `--s`; nền sáng nằm dưới `[data-mau=sang]`.
+- `ung-dung.js`: điều hướng, bản đồ, nhạc, học liệu, tìm nhanh, huy hiệu, liên hệ.
+- `tro-choi.js`: sút phạt, 60 giây, săn tọa độ, máy học. Chỉ tải khi mở Arena hoặc Workspace.
+- `nhac/`: 12 bài ghép từ nhạc CC0 của Abstraction trong `../nhac/`.
+
+Sửa tệp .css hoặc .js thì đổi luôn số `?v=...` của tệp đó (trong `index.html`; riêng `tro-choi.js` nằm trong `ung-dung.js`) để trình duyệt lấy bản mới.
+
+## Quy tắc cần giữ
+- Không đụng vào tệp của THANG MATH STUDIO ở gốc kho.
+- Không thêm nút giả, số liệu bịa hay nhạc không có quyền dùng.
+- Link cũ `#lam-viec`, `#giai-tri` vẫn phải chạy. Giữ cả nền sáng lẫn nền tối.
+- Mỗi lần sửa: thử 390, 820, 1440 px, cả hai nền; kiểm tra bàn phím và tương phản chữ.
+
+## Việc nên làm tiếp
+1. Thử trên iPhone và iPad thật: phát nhạc khi khóa màn hình, kéo bản đồ, mở Messenger.
+2. Mở quyền xem 7 phiếu, đề và 14 KHBG, hoặc ẩn những mục chưa mở.
+3. Điền dữ liệu còn trống trong bảng trên.
+4. Thêm trò chơi thứ tư cho Arena, thêm video bài giảng.
+
+## Prompt cho phiên sau
+> Tiếp tục nâng cấp trang https://tahuuthang.github.io/TaThang/thang/ (kho TaHuuThang/TaThang, thư mục thang/). Đọc thang/BAN-GIAO.md trước, giữ các quy tắc trong đó, rồi làm lần lượt mục "Việc nên làm tiếp". Tự kiểm tra ở cỡ điện thoại, máy tính bảng, máy tính với cả hai nền, sau đó đưa lên GitHub và cập nhật lại tệp bàn giao.
