@@ -1,6 +1,6 @@
 /* Trò chơi, máy vẽ đồ thị và phòng thí nghiệm AI: chỉ tải khi mở không gian cần tới */
 window.TRO_CHOI = (() => {
-const da = {}, MO = { 'dau-truong': K => { arena(K); canPT(K) }, xuong: ai, 'thang-sensei': veDoThi, 'bong-da': doVui };
+const da = {}, MO = { 'dau-truong': K => { arena(K); canPT(K); tamGiac(K) }, xuong: ai, 'thang-sensei': veDoThi, 'bong-da': doVui };
 return (kg, K) => { if (!da[kg]) { da[kg] = true; MO[kg](K) } };
 
 function arena({ $, $$, E, kho, it, toast, thuong, mau, chonNut }) {
@@ -234,5 +234,56 @@ function hoi() { const [q, a, g] = ds[i]; o.innerHTML = `<div class="thong"><spa
   const B = $$('.dv-d button', o); B.forEach(b => b.onclick = () => { if (B[0].disabled) return; const ok = b.textContent === a[0]; if (ok) d++; else b.className = 'sai'; B.forEach(e => { if (e.textContent === a[0]) e.className = 'dung'; e.disabled = true }); $('dv-g').innerHTML = `<b>${ok ? 'Đúng rồi.' : `Đáp án: ${E(a[0])}.`}</b> ${E(g)}`; const n = document.createElement('button'); n.type = 'button'; n.className = 'nut'; n.textContent = i < 7 ? 'Câu tiếp theo' : 'Xem kết quả'; n.onclick = () => { ++i < 8 ? hoi() : xong(); o.querySelector('button')?.focus({ preventScroll: true }) }; o.append(n); n.focus({ preventScroll: true }) }) }
 function xong() { const k = kho.doc('tht-dv') || 0; if (d > k) kho.ghi('tht-dv', d); if (d === 8) thuong('cule'); o.innerHTML = `<div class="kqua" role="status"><strong>${d}/8</strong><p>${d === 8 ? 'Culé chính hiệu, không sai câu nào.' : d > 4 ? 'Xem bóng đá cũng lâu rồi đấy.' : 'Thử lại nhé, mỗi lượt là 8 câu khác nhau.'}</p></div><button type="button" class="nut" id="dv-lai">Chơi lại</button>`; $('dv-lai').onclick = batDau }
 o.innerHTML = `<p>8 câu về Messi, Barça và Argentina. Trả lời đúng hết để nhận huy hiệu.</p><button type="button" class="nut" id="dv-bd">Bắt đầu</button>`; $('dv-bd').onclick = batDau;
+}
+
+/* ───── Hai tam giác bằng nhau: chỉ tin kí hiệu, không tin mắt ───── */
+function tamGiac({ $, $$, kho, it, thuong }) {
+const o = $('ttg'), R = (a, b) => a + Math.random() * (b - a), D = Math.PI / 180, hyp = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const NHAN = { ccc: 'c.c.c', cgc: 'c.g.c', gcg: 'g.c.g', khong: 'Chưa đủ' }, TENC = ['ABC','MNP'];
+/* Đỉnh 0, 1, 2 là A, B, C; cạnh i đối diện đỉnh i. c: số gạch trên cạnh, g: số cung ở góc */
+const dung = (gA, c, b) => [[0, 0], [c, 0], [b * Math.cos(gA * D), -b * Math.sin(gA * D)]];
+function de(k) {
+  for (;;) {
+    const gA = R(38, 88), c = R(130, 180), b = R(100, 165), T = dung(gA, c, b), a = hyp(T[1], T[2]), gB = Math.acos((a*a + c*c - b*b) / (2*a*c)) / D, gC = 180 - gA - gB;
+    if (Math.min(gB, gC) < 36 || Math.max(gA, gB, gC) > 96 || Math.abs(a - b) < 14 || Math.abs(a - c) < 14 || Math.abs(b - c) < 14) continue;
+    if (k === 'ccc') return { T, dung: k, c: [1,2,3], g: [0,0,0], vi: 'ba cặp cạnh bằng nhau' };
+    if (k === 'cgc') return { T, dung: k, c: [0,1,2], g: [1,0,0], vi: 'hai cặp cạnh bằng nhau và cặp góc xen giữa bằng nhau' };
+    if (k === 'gcg') return { T, dung: k, c: [0,0,1], g: [1,2,0], vi: 'một cặp cạnh bằng nhau và hai cặp góc kề cạnh đó bằng nhau' };
+    if (k === 'ggg') return { T, dung: 'khong', c: [0,0,0], g: [1,2,3], X: T.map(p => p.map(v => v * .66)), vi: 'Ba cặp góc bằng nhau chỉ cho biết hình giống nhau, còn kích thước có thể khác.' };
+    if (k === 'cc') { const n = gA > 62 ? gA - 26 : gA + 30; return { T, dung: 'khong', c: [0,1,2], g: [0,0,0], X: dung(n, c, b), vi: 'Mới có hai cặp cạnh. Góc xen giữa vẫn mở rộng hoặc khép lại được.' } }
+    const g = R(34, 46), r = c * (Math.sin(g * D) + R(.12, .2)), m = Math.sqrt(r * r - (c * Math.sin(g * D)) ** 2), d = c * Math.cos(g * D); if (d - m < 45 || d + m > 190) continue;
+    return { T: dung(g, c, d + m), dung: 'khong', c: [1,0,2], g: [1,0,0], X: dung(g, c, d - m), vi: 'Góc bằng nhau không nằm xen giữa hai cạnh, nên vẽ được hai tam giác khác nhau.' };
+  }
+}
+const tam = P => { const x = P.map(p => p[0]), y = P.map(p => p[1]); return [(Math.min(...x) + Math.max(...x)) / 2, (Math.min(...y) + Math.max(...y)) / 2] };
+const dat = (T, goc, lat, X, Y, tamT = T) => { const t = tam(tamT), xoay = p => { const x = (p[0] - t[0]) * (lat ? -1 : 1), y = p[1] - t[1], c = Math.cos(goc), s = Math.sin(goc); return [x * c - y * s, x * s + y * c] }, m = tam(tamT.map(xoay)); return T.map(p => { const q = xoay(p); return [q[0] - m[0] + X, q[1] - m[1] + Y] }) };
+function hinh(P, q, ten, mau, mo) {
+  const G = [(P[0][0]+P[1][0]+P[2][0])/3, (P[0][1]+P[1][1]+P[2][1])/3]; let s = `<path d="M${P.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')}Z" fill="${mau}" fill-opacity="${mo}" stroke="${mau}" stroke-width="4" stroke-linejoin="round"/>`;
+  P.forEach((p, i) => {
+    const [u, v] = [P[(i+1)%3], P[(i+2)%3]], a = Math.atan2(u[1]-p[1], u[0]-p[0]); let b = Math.atan2(v[1]-p[1], v[0]-p[0]) - a; b = (b + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
+    for (let k = 0; k < q.g[i]; k++) { const r = 22 + k * 6; s += `<path d="M${(p[0] + r*Math.cos(a)).toFixed(1)} ${(p[1] + r*Math.sin(a)).toFixed(1)}A${r} ${r} 0 0 ${b > 0 ? 1 : 0} ${(p[0] + r*Math.cos(a+b)).toFixed(1)} ${(p[1] + r*Math.sin(a+b)).toFixed(1)}" fill="none" stroke="var(--s)" stroke-width="3"/>` }
+    const M = [(u[0]+v[0])/2, (u[1]+v[1])/2], l = hyp(u, v) || 1, e = [(v[0]-u[0])/l, (v[1]-u[1])/l]; for (let k = 0; k < q.c[i]; k++) { const z = (k - (q.c[i]-1)/2) * 8, x = M[0] + e[0]*z, y = M[1] + e[1]*z; s += `<path d="M${(x - e[1]*9).toFixed(1)} ${(y + e[0]*9).toFixed(1)}L${(x + e[1]*9).toFixed(1)} ${(y - e[0]*9).toFixed(1)}" stroke="var(--dam)" stroke-width="3.5"/>` }
+    if (ten) { const w = hyp(p, G) || 1; s += `<text x="${(p[0] + (p[0]-G[0])/w*20).toFixed(1)}" y="${(p[1] + (p[1]-G[1])/w*20 + 7).toFixed(1)}" text-anchor="middle" font-family="BVP,sans-serif" font-weight="600" font-size="21" fill="var(--dam)">${ten[i]}</text>` }
+  }); return s;
+}
+let ds, n, d, q, P1, P2, raf;
+function cho() { const k = kho.doc('tht-tg'); o.innerHTML = `<p>Nhìn kí hiệu trên hình rồi chọn trường hợp bằng nhau. Coi chừng: có cặp trông giống hệt nhưng chưa đủ điều kiện.</p><p class="mo">${k ? `Kỷ lục trên máy này: ${k}/8` : 'Mỗi lượt 8 cặp tam giác.'}</p><div style="margin-top:auto"><button type="button" class="nut" id="bdtg" style="width:100%">Bắt đầu</button></div>`; $('bdtg').onclick = bat }
+function bat() { const T = ['ccc','cgc','gcg','ggg','cgc','gcg','cc','cca']; for (let i = 7; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [T[i], T[j]] = [T[j], T[i]] } ds = T; n = d = 0; hoi() }
+function hoi() {
+  q = de(ds[n]); q.T = q.T.map(p => p.map(v => v * 1.18)); if (q.X) q.X = q.X.map(p => p.map(v => v * 1.18)); const lat = Math.random() < .5; P1 = dat(q.T, R(-.3, .3), false, 152, 150); q.goc2 = R(-1, 1); q.lat = lat; P2 = dat(q.T, q.goc2, lat, 452, 150);
+  o.innerHTML = `<div class="thong"><span>Cặp ${n + 1}/8</span><span id="tg-d">${d} đúng</span></div><svg id="tg-h" viewBox="0 0 604 300" role="img" aria-label="${moTa()}"></svg><p id="tg-g" role="status" style="min-height:52px">Hai tam giác bằng nhau theo trường hợp nào?</p><div class="dap can-n">${Object.entries(NHAN).map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div>`;
+  ve(P1, P2, q); $$('.dap button', o).forEach(b => b.onclick = () => dap(b));
+}
+const moTa = () => { const S = [['BC','NP'],['CA','PM'],['AB','MN']], G = [['A','M'],['B','N'],['C','P']]; return 'Kí hiệu trên hình: ' + [...q.c.map((v, i) => v && `${S[i][0]} = ${S[i][1]}`), ...q.g.map((v, i) => v && `góc ${G[i][0]} = góc ${G[i][1]}`)].filter(Boolean).join(', ') };
+const ve = (a, b, q) => { const khit = a.every((p, i) => hyp(p, b[i]) < .5); $('tg-h').innerHTML = hinh(a, q, khit ? ['A≡M','B≡N','C≡P'] : 'ABC', '#4B9BFF', .16) + hinh(b, q, khit ? '' : 'MNP', '#E2476B', .16) };
+function bay(tu, den, dai) { cancelAnimationFrame(raf); if (it.matches) return ve(P1, den, q); const t0 = performance.now(), b = t => { if (!$('tg-h')) return; const p = Math.min(1, Math.max(0, (t - t0) / dai)), e = 1 - (1 - p) ** 3; ve(P1, tu.map((v, i) => v.map((x, j) => x + (den[i][j] - x) * e)), q); if (p < 1) raf = requestAnimationFrame(b) }; raf = requestAnimationFrame(b) }
+function dap(b) {
+  const B = $$('.dap button', o); if (B[0].disabled) return; const ok = b.dataset.k === q.dung; if (ok) d++; else b.className = 'sai'; B.forEach(x => { if (x.dataset.k === q.dung) x.className = 'dung'; x.disabled = true }); $('tg-d').textContent = `${d} đúng`;
+  $('tg-g').innerHTML = `<b>${ok ? 'Đúng.' : 'Chưa đúng.'}</b> ` + (q.dung === 'khong' ? q.vi : `△ABC = △MNP (${NHAN[q.dung]}): ${q.vi}.`);
+  if (q.dung === 'khong') bay(P2, dat(q.X, q.goc2, q.lat, 452, 150), 900); else bay(P2, P1, 1000);
+  const t = document.createElement('button'); t.type = 'button'; t.className = 'nut'; t.textContent = n < 7 ? 'Cặp tiếp theo' : 'Xem kết quả'; t.onclick = () => { cancelAnimationFrame(raf); if (++n < 8) { hoi(); o.querySelector('.dap button').focus({ preventScroll: true }) } else xong() }; o.append(t); t.focus({ preventScroll: true });
+}
+function xong() { const k = kho.doc('tht-tg') || 0; if (d > k) kho.ghi('tht-tg', d); if (d === 8) thuong('tam-giac'); o.innerHTML = `<div class="kqua" role="status"><strong>${d}/8</strong><p>${d === 8 ? 'Không cặp nào lừa được bạn.' : 'Nhớ nhé: góc phải xen giữa hai cạnh, cạnh phải kề hai góc.'}</p></div><button type="button" class="nut" id="laitg">Chơi lại</button>`; $('laitg').onclick = bat }
+cho();
 }
 })();

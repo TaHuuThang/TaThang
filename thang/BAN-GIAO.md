@@ -16,12 +16,13 @@ Chỉ mở **`du-lieu.js`**, sửa chữ giữa hai dấu `" "`, lưu lại. M�
 | Lịch đấu | `lichDau` |
 | YouTube, email | `mangXaHoi` |
 | Dấu mốc | `hanhTrinh` |
+| Từ tiếng Anh (30 bộ, mỗi bộ 3 từ, mỗi ngày một bộ) | `tiengAnh.tuVung` |
 
 ## Các tệp
 - `index.html`: khung 9 không gian, biểu tượng, SEO.
 - `giao-dien.css`: màu và bố cục. Mỗi không gian có một màu `--s`; nền sáng nằm dưới `[data-mau=sang]`.
 - `ung-dung.js`: điều hướng, bản đồ, nhạc, học liệu, tìm nhanh, huy hiệu, liên hệ.
-- `tro-choi.js`: sút phạt, 60 giây, săn tọa độ, cân phương trình, đố vui bóng đá, máy vẽ đồ thị, máy học. Chỉ tải khi mở không gian cần tới. Câu đố bóng đá nằm trong hàm `doVui`.
+- `tro-choi.js`: sút phạt, 60 giây, săn tọa độ, cân phương trình, hai tam giác bằng nhau, đố vui bóng đá, máy vẽ đồ thị, máy học. Chỉ tải khi mở không gian cần tới. Câu đố bóng đá nằm trong hàm `doVui`.
 - `sw.js`: giúp mở trang khi mất mạng (không lưu nhạc). Cách gỡ ghi ngay đầu tệp.
 - `nhac/`: 12 bài ghép từ nhạc CC0 của Abstraction trong `../nhac/`.
 
@@ -37,7 +38,7 @@ Sửa tệp .css hoặc .js thì đổi luôn số `?v=...` của tệp đó (tr
 1. Thử trên iPhone và iPad thật: phát nhạc khi khóa màn hình, kéo bản đồ, mở Messenger. (Đã thử trên lõi WebKit 2.52: hiển thị, chuyển trang và phát nhạc đều chạy.)
 2. Mở quyền xem 7 phiếu, đề và 14 KHBG, hoặc ẩn những mục chưa mở.
 3. Điền dữ liệu còn trống trong bảng trên.
-4. Thêm video bài giảng vào `taiLieu`, thêm trò hình học cho Arena.
+4. Thêm video bài giảng vào `taiLieu`, thêm chế độ trình chiếu cho các trò chơi (gắn `data-chieu="id-khối"` vào một nút là chạy).
 
 ## Prompt cho phiên sau
 > Tiếp tục nâng cấp trang https://tahuuthang.github.io/TaThang/thang/ (kho TaHuuThang/TaThang, thư mục thang/). Đọc thang/BAN-GIAO.md trước, giữ các quy tắc trong đó, rồi làm lần lượt mục "Việc nên làm tiếp". Tự kiểm tra ở cỡ điện thoại, máy tính bảng, máy tính với cả hai nền, sau đó đưa lên GitHub và cập nhật lại tệp bàn giao.

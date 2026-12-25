@@ -27,6 +27,7 @@ const HH = [
  { k:'toa-do', ten:'Thợ săn tọa độ', cach:'Trúng đủ 10 điểm', h:'#A5DB72', i:'tim', toi:'tro-td' }, { k:'may-hoc', ten:'Người dạy máy', cach:'Dạy máy chia đúng mọi điểm', h:'#7FB2FF', i:'toan', toi:'ai' },
  { k:'nghe', ten:'Tai thính', cach:'Nghe trọn một bài', h:'#FF7C98', i:'nhac', toi:'am-nhac' }, { k:'cham', ten:'Chăm chỉ', cach:'Đánh dấu một ngày học tiếng Anh', h:'#F2B9D5', i:'anh', toi:'k-ta' },
  { k:'ve-do-thi', ten:'Họa sĩ hàm số', cach:'Vẽ một đồ thị của riêng bạn', h:'#C9D36A', i:'toan', toi:'k-dt' }, { k:'can', ten:'Tay cân vàng', cach:'Cân xong 5 phương trình', h:'#EDBB00', i:'dau', toi:'tro-can' }, { k:'cule', ten:'Culé chính hiệu', cach:'Đúng cả 8 câu đố bóng đá', h:'#F0708F', i:'dau', toi:'do-vui' },
+ { k:'tam-giac', ten:'Bậc thầy tam giác', cach:'Đúng cả 8 cặp tam giác', h:'#8FC1FF', i:'trai', toi:'tro-tg' }, { k:'tu-vung', ten:'Từ điển sống', cach:'Đúng 8 trên 10 từ khi ôn', h:'#E3B7FF', i:'anh', toi:'k-ta' }, { k:'may-chieu', ten:'Lên bảng', cach:'Mở chế độ trình chiếu', h:'#FFC48A', i:'lop', toi:'k-dt' },
  { k:'lan-toa', ten:'Lan tỏa', cach:'Chia sẻ trang này', h:'#66D5E8', i:'chia', toi:'qr' } ];
 const coHH = kho.doc('tht-hh') || {};
 function veHH() {
@@ -41,6 +42,7 @@ const CU = { 'lam-viec':'thang-sensei', 'giai-tri':'bong-da', top:'sut-phat' };
 let dang = null, viTri = {}, vuaBam = null, dangLui = false;
 const dich = h => { h = CU[h] || h; if (!h || h === 'vu-tru') return ['', null]; if (KG.some(x => x.k === h)) return [h, null]; const e = $(h), v = e?.closest('[data-kg]'); return e && v && v !== document.body ? [v.dataset.kg, e] : null };
 function mo(k, neo) {
+  thoatChieu();
   const doi = k !== dang, ap = () => {
     if (doi) { $$('main>[data-kg]').forEach(s => s.hidden = s.dataset.kg !== k); document.body.dataset.kg = k; dang = k;
       $$('#nav a,#dock a').forEach(a => a.hash.slice(1) === k && (a.dataset.k !== undefined || k) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -74,7 +76,7 @@ document.addEventListener('click', e => {
   if (location.hash.slice(1) !== h.slice(1)) history.pushState(null, '', h === '#' ? location.pathname + location.search : h);
   mo(...d);
 });
-let tro = null; const taiTro = () => tro ||= new Promise((ok, loi) => { const s = document.createElement('script'); s.src = 'tro-choi.js?v=4e9d94eb'; s.onload = () => ok(window.TRO_CHOI); s.onerror = () => { tro = null; s.remove(); loi() }; document.head.append(s) });
+let tro = null; const taiTro = () => tro ||= new Promise((ok, loi) => { const s = document.createElement('script'); s.src = 'tro-choi.js?v=cddcb61b'; s.onload = () => ok(window.TRO_CHOI); s.onerror = () => { tro = null; s.remove(); loi() }; document.head.append(s) });
 const KHO = { $, $$, E, kho, it, toast, thuong, mau, chonNut };
 const daGhe = kho.doc('tht-ghe') || [];
 function vaoKG(k) {
@@ -221,7 +223,37 @@ function veChuoi() {
 }
 $('st-nut').onclick = () => { S = layChuoi(); if (S.cuoi === nay()) { S.so--; S.cuoi = khoaNgay(luiNgay(1)) } else { S.so++; S.cuoi = nay(); toast(`Giữ lửa ${S.so} ngày liên tiếp!`); setTimeout(() => thuong('cham'), 1200) } kho.ghi(KS, S); veChuoi() };
 veChuoi();
-$('tu').innerHTML = tuNay.map((t,i) => `<details ${i ? '' : 'open'}><summary><span><b>${E(t.tu)}</b> <span class="mo nho">${E(t.am)}</span></span>${I('xuong')}</summary><div><p class="nghia">${E(t.nghia)}</p><p lang="en">${E(t.vidu)}</p><p class="mo">${E(t.dich)}</p></div></details>`).join('');
+let boDang = bo.indexOf(tuNay); const noi = window.speechSynthesis && window.SpeechSynthesisUtterance ? s => { const u = new SpeechSynthesisUtterance(s), g = speechSynthesis.getVoices(); u.lang = 'en-GB'; u.rate = .9; u.voice = g.find(v => /en[-_]GB/i.test(v.lang)) || g.find(v => /^en/i.test(v.lang)) || null; speechSynthesis.cancel(); speechSynthesis.speak(u) } : null;
+function veTu() {
+  const nayBo = bo.indexOf(tuNay); $('tu-ten').textContent = boDang === nayBo ? '3 từ hôm nay' : `Bộ ${boDang + 1} trên ${bo.length}`;
+  $('tu').innerHTML = bo[boDang].map((t,i) => `<details ${i ? '' : 'open'}><summary><span><b lang="en">${E(t.tu)}</b> <span class="mo nho">${E(t.am)}</span></span>${I('xuong')}</summary><div><p class="nghia">${E(t.nghia)}</p><p lang="en">${E(t.vidu)}</p><p class="mo">${E(t.dich)}</p>${noi ? `<div class="chon" style="margin-top:12px"><button type="button" data-n="${E(t.tu)}">Nghe từ</button><button type="button" data-n="${E(t.vidu)}">Nghe câu</button></div>` : ''}</div></details>`).join('');
+}
+veTu(); $('tu').onclick = e => { const b = e.target.closest('[data-n]'); if (b) noi(b.dataset.n) };
+$('tu-truoc').onclick = () => { boDang = (boDang + bo.length - 1) % bo.length; veTu() }; $('tu-sau').onclick = () => { boDang = (boDang + 1) % bo.length; veTu() };
+/* Ôn 10 từ: ưu tiên từ đã sai lần trước */
+const tronDs = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]] } return a };
+function onTu() {
+  const all = bo.flat(), sai0 = kho.doc('tht-tusai') || [], kho0 = all.filter(t => sai0.includes(t.tu)), ds = tronDs([...tronDs(kho0).slice(0, 5), ...tronDs(all.filter(t => !sai0.includes(t.tu)))].slice(0, 10)); let i = 0, d = 0, sai = new Set(sai0);
+  const dong = () => { $('on').hidden = true; $('tu-hop').hidden = false; $('on-nut').focus() };
+  const hoi = () => { const t = ds[i], nguoc = i % 2, S = x => nguoc ? x.tu : x.nghia, kieu = /\s/.test(t.tu) && !t.am, L = tronDs(all.filter(x => x !== t && x.nghia !== t.nghia && (/\s/.test(x.tu) && !x.am) === kieu)).slice(0, 3);
+    $('on').innerHTML = `<div class="dau2" style="margin-bottom:10px"><p class="mo nho">Từ ${i + 1}/10, đúng ${d}</p><button type="button" class="vuong" id="on-dong" aria-label="Thoát ôn từ">${I('dong')}</button></div><p class="dv-q" ${nguoc ? '' : 'lang="en"'}>${E(nguoc ? t.nghia : t.tu)}</p><div class="dap dv-d on-d">${tronDs([t, ...L]).map(x => `<button type="button" ${nguoc ? 'lang="en"' : ''}>${E(S(x))}</button>`).join('')}</div>`; $('on-dong').onclick = dong; if (!nguoc && noi) noi(t.tu);
+    const B = $$('.on-d button', $('on')); B[0].focus({ preventScroll: true }); B.forEach(b => b.onclick = () => { if (B[0].disabled) return; const ok = b.textContent === S(t); if (ok) { d++; sai.delete(t.tu) } else { b.className = 'sai'; sai.add(t.tu) } B.forEach(x => { if (x.textContent === S(t)) x.className = 'dung'; x.disabled = true }); setTimeout(() => { if ($('on').hidden) return; ++i < 10 ? hoi() : xong() }, ok ? 550 : 1700) }) };
+  const xong = () => { kho.ghi('tht-tusai', [...sai].slice(-40)); if (d >= 8) thuong('tu-vung'); $('on').innerHTML = `<div class="kqua" role="status" style="margin:18px 0"><strong>${d}/10</strong><p>${sai.size ? 'Những từ sai sẽ được hỏi lại ở lượt sau.' : 'Không còn từ nào cần ôn lại.'}</p></div><div class="goi"><button type="button" class="nut" id="on-lai">Ôn tiếp</button><button type="button" class="nut v" id="on-dong">Về 3 từ hôm nay</button></div>`; $('on-lai').onclick = onTu; $('on-dong').onclick = dong };
+  $('tu-hop').hidden = true; $('on').hidden = false; hoi();
+}
+$('on-nut').onclick = onTu;
+/* Trình chiếu: phóng một khối ra kín màn hình; iPhone không có toàn màn hình thật nên vẫn phủ kín trang */
+let dangChieu = null, cuonC = 0;
+function thoatChieu() {
+  if (!dangChieu) return; const e = dangChieu; dangChieu = null; e.classList.remove('chieu'); $$('[data-tro]').forEach(x => { x.inert = false; delete x.dataset.tro }); document.documentElement.classList.remove('co-chieu');
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); scrollTo(0, cuonC); const b = e.querySelector('[data-chieu]'); b.textContent = 'Trình chiếu'; b.focus({ preventScroll: true });
+}
+$$('[data-chieu]').forEach(b => b.onclick = () => {
+  const e = $(b.dataset.chieu); if (dangChieu) return thoatChieu(); cuonC = scrollY; dangChieu = e; for (let n = e; n !== document.body; n = n.parentElement) [...n.parentElement.children].forEach(x => { if (x !== n && !x.inert && x.id !== 'toast' && x.tagName !== 'SCRIPT') { x.inert = true; x.dataset.tro = '' } });
+  e.classList.add('chieu'); document.documentElement.classList.add('co-chieu'); b.textContent = 'Thoát'; e.scrollTop = 0; thuong('may-chieu');
+  document.documentElement.requestFullscreen?.().catch(() => {});
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && dangChieu) thoatChieu() }); document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) thoatChieu() });
 /* Công cụ trên lớp */
 $$('#cc-chon button').forEach(b => b.onclick = () => { chonNut($('cc-chon'), b); ['cc-gio','cc-ten'].forEach(x => $(x).hidden = x !== b.dataset.c) });
 let gTong = 300, gCon = 300e3, gHet = 0, gId = 0, amCtx = null;
@@ -388,7 +420,7 @@ $('chia').onclick = async () => { const u = location.origin + location.pathname;
 
 /* ───── Tìm nhanh ───── */
 let oTN = 0;
-const MUC = [ ...KG.map(x => ({ t: x.ten, m: x.mota, a: `href="#${x.k}"`, i: HTinh(x.k) })), ...[['Sút phạt parabol','sut-phat'],['60 giây tính nhanh','tro-60'],['Săn tọa độ','tro-td'],['Cân phương trình','tro-can'],['Vào phòng bằng mã PIN','vao']].map(x => ({ t: x[0], m: 'Thang Arena', a: `href="#${x[1]}"`, i: I('tro') })), ...[['Vẽ đồ thị hàm số','k-dt'],['Đếm ngược và gọi tên','k-cc'],['Từ tiếng Anh hôm nay','k-ta'],['Bảng tin lớp 8A2','k-8a2']].map(x => ({ t: x[0], m: 'Thang Sensei', a: `href="#${x[1]}"`, i: I('lop') })), { t: 'Đố vui bóng đá', m: 'Football Universe', a: 'href="#do-vui"', i: I('dau') }, { t: 'Dạy máy vẽ đường thẳng', m: 'My Workspace, AI', a: 'href="#ai"', i: I('toan') },
+const MUC = [ ...KG.map(x => ({ t: x.ten, m: x.mota, a: `href="#${x.k}"`, i: HTinh(x.k) })), ...[['Sút phạt parabol','sut-phat'],['60 giây tính nhanh','tro-60'],['Săn tọa độ','tro-td'],['Cân phương trình','tro-can'],['Hai tam giác bằng nhau','tro-tg'],['Vào phòng bằng mã PIN','vao']].map(x => ({ t: x[0], m: 'Thang Arena', a: `href="#${x[1]}"`, i: I('tro') })), ...[['Vẽ đồ thị hàm số','k-dt'],['Đếm ngược và gọi tên','k-cc'],['Từ tiếng Anh hôm nay','k-ta'],['Bảng tin lớp 8A2','k-8a2']].map(x => ({ t: x[0], m: 'Thang Sensei', a: `href="#${x[1]}"`, i: I('lop') })), { t: 'Đố vui bóng đá', m: 'Football Universe', a: 'href="#do-vui"', i: I('dau') }, { t: 'Dạy máy vẽ đường thẳng', m: 'My Workspace, AI', a: 'href="#ai"', i: I('toan') },
  ...C.webCuaMinh.map(w => ({ t: w.ten, m: 'Mở web', a: lk(w.link), i: I('ra') })), ...nhom.flatMap(n => C.taiLieu[n].map(t => ({ t: t.ten, m: `${n}, lớp ${t.lop}. ${t.mota}`, a: lk(t.link), i: I('toan') }))), ...NH.ds.map(b => ({ t: b.ten, m: `Phát nhạc, ${b.nguoi}`, b, i: I('phat') })) ];
 let loc = [];
 function veTN() {
@@ -400,7 +432,7 @@ const moTN = () => { if ($('tn').open) return; $('tn-o').value = ''; $('tn').sho
 $('nut-tim').onclick = moTN; $('dock-them').onclick = () => { moTN(); $('tn-o').blur() }; $('tn-dong').onclick = () => $('tn').close(); $('tn-o').oninput = veTN;
 $('tn').onclick = e => { if (e.target === $('tn')) $('tn').close(); const b = e.target.closest('button[data-i]'); if (b) { $('tn').close(); phat(loc[b.dataset.i].b) } else if (e.target.closest('a[target]')) $('tn').close() };
 $('tn').onkeydown = e => { const h = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (h && loc.length) { e.preventDefault(); oTN = (oTN + h + loc.length) % loc.length; oDang() } else if (e.key === 'Enter' && e.target === $('tn-o')) { e.preventDefault(); $$('#tn-ds [data-i]')[oTN]?.click() } };
-addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); moTN() } else if (e.key === '/' && !e.target.closest('input,textarea,dialog')) { e.preventDefault(); moTN() } });
+addEventListener('keydown', e => { if (dangChieu) return; if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); moTN() } else if (e.key === '/' && !e.target.closest('input,textarea,dialog')) { e.preventDefault(); moTN() } });
 
 theoHash(); veNut();
 if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
