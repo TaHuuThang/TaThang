@@ -41,7 +41,7 @@ veHH();
 /* ───── Điều hướng ───── */
 const CU = { 'lam-viec':'thang-sensei', 'giai-tri':'bong-da', top:'sut-phat' };
 let dang = null, viTri = {}, vuaBam = null, dangLui = false;
-const dich = h => { h = CU[h] || h; if (!h || h === 'vu-tru') return ['', null]; if (KG.some(x => x.k === h)) return [h, null]; const e = $(h), v = e?.closest('[data-kg]'); return e && v && v !== document.body ? [v.dataset.kg, e] : null };
+const dich = h => { h = CU[h] || h; if (h?.startsWith('bai-')) return ['am-nhac', null]; if (!h || h === 'vu-tru') return ['', null]; if (KG.some(x => x.k === h)) return [h, null]; const e = $(h), v = e?.closest('[data-kg]'); return e && v && v !== document.body ? [v.dataset.kg, e] : null };
 function mo(k, neo) {
   thoatChieu();
   const doi = k !== dang, ap = () => {
@@ -348,7 +348,7 @@ function phat(b) {
   if (moi) { A.src = b.src; nghe = 0; if (!b.may) kho.ghi('tht-bai', b.ma); docSong(b); veBia($('mini').querySelector('canvas'), b); $('mini-ten').textContent = b.ten; $('mini-ng').textContent = b.nguoi; chonBia();
     if ('mediaSession' in navigator) { const c = document.createElement('canvas'); c.width = c.height = 512; veBia(c, b); try { navigator.mediaSession.metadata = new MediaMetadata({ title: b.ten, artist: b.nguoi, album: b.album, artwork: [{ src: c.toDataURL('image/png'), sizes: '512x512', type: 'image/png' }] }) } catch {} } }
   $('mini').hidden = false; document.body.classList.add('co-mini');
-  A.play().catch(e => { if (e.name === 'AbortError') return; NH.chay = false; A.removeAttribute('src'); veNut(); toast(b.may ? 'Trình duyệt không đọc được định dạng này' : 'Chưa phát được bài này. Kiểm tra mạng rồi thử lại.') });
+  A.play().catch(e => { if (e.name === 'AbortError') return; NH.chay = false; if (e.name === 'NotAllowedError') return veNut(); A.removeAttribute('src'); veNut(); toast(b.may ? 'Trình duyệt không đọc được định dạng này' : 'Chưa phát được bài này. Kiểm tra mạng rồi thử lại.') });
 }
 const hang0 = () => { const d = PL[NH.pl][1](); return d.length ? d : NH.ds };
 function nhay(h, tuDong) { const d = hang0(), i = d.indexOf(NH.bai); let j; if (NH.tron && d.length > 1) do j = Math.floor(Math.random() * d.length); while (j === i); else j = (i + h + d.length) % d.length; if (i < 0) j = 0; if (d[j] === NH.bai) A.currentTime = 0; phat(d[j]) }
@@ -462,4 +462,7 @@ addEventListener('keydown', e => { if (dangChieu) return; if ((e.ctrlKey || e.me
 
 theoHash(); veNut();
 if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+/* Mở thẳng một bài từ widget: #bai-<ma>. Safari chặn tự phát thì bài vẫn chọn sẵn, chỉ cần bấm nút phát */
+const baiHash = () => { const b = NH.ds.find(x => 'bai-' + x.ma === decodeURIComponent(location.hash.slice(1))); if (b && !(b === NH.bai && NH.chay)) phat(b) };
+baiHash(); addEventListener('hashchange', baiHash);
 }
