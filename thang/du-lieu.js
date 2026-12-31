@@ -107,28 +107,29 @@ const DATA_CONFIG = {
   // Mỗi buổi ghi lớp theo thứ tự tiết 1, 2, 3, 4, 5. Tiết trống ghi "". Ngày không dạy thì bỏ dòng đó.
   // Coi kiểm tra ghi thêm sau tên lớp: "9A3 coi KT". Có tiết chiều thì thêm: chieu: ["8A1"]
   lichDay: {
-    tuan: "Tuần 16, từ 21/12 đến 26/12",
-    den: "2026-12-26",   // hết ngày này web tự ghi chú là lịch tuần trước
+    tuan: "Tuần 17, từ 28/12 đến 2/1",
+    den: "2027-01-02",   // hết ngày này web tự ghi chú là lịch tuần trước
     lich: {
-      "Thứ 2": { sang: ["8A1", "8A1", "", "8A2", "8A2"] },
-      "Thứ 4": { sang: ["7A5", "7A5", "7A4", "7A4", ""] },
-      "Thứ 5": { sang: ["", "7A5", "7A5", "7A4", "7A4"] },
-      "Thứ 6": { sang: ["8A1", "", "8A2", "", ""] },
-      "Thứ 7": { sang: ["9A3 coi KT", "8A2", "8A1", "", ""] }
+      "Thứ 2": { sang: ["8A1 coi KHTN", "8A1 coi KHTN", "8A2 coi GDCD", "", ""], chieu: ["7A5", "7A5", "", "", ""] },
+      "Thứ 4": { sang: ["LP", "LP", "LP", "LP", "LP"], chieu: ["K7 coi Văn 14h00", "K7 coi Toán 15h45", "", "", ""] },   // phòng P10 (K7-P10), Minh Tân
+      "Thứ 5": { sang: ["8A1", "8A1", "", "7A4", "7A4"] },
+      "Thứ 6": { nghi: "Nghỉ Tết Dương lịch" },
+      "Thứ 7": { nghi: "Nghỉ Tết Dương lịch" }   // lịch ngày này học bù thứ 2, 4/1
     }
   },
 
   // Lịch tuần kế tiếp: hết ngày "den" ở trên thì web và widget tự chuyển sang lịch này.
   // Ô ghi "8A1 coi KHTN" là coi kiểm tra, có giờ thì ghi cuối ("K7 coi Văn 14h00"); "LP" là làm phách; nghi là lí do nghỉ cả ngày.
   lichTuanSau: {
-    tuan: "Tuần 17, từ 28/12 đến 2/1",
-    den: "2027-01-02",
+    tuan: "Tuần 18, từ 4/1 đến 9/1",
+    den: "2027-01-09",
     lich: {
-      "Thứ 2": { sang: ["8A1 coi KHTN", "8A1 coi KHTN", "8A2 coi GDCD", "", ""], chieu: ["7A5", "7A5", "", "", ""] },
-      "Thứ 4": { sang: ["LP", "LP", "LP", "LP", "LP"], chieu: ["K7 coi Văn 14h00", "K7 coi Toán 15h45", "", "", ""] },   // phòng P10 (K7-P10), Minh Tân
-      "Thứ 5": { sang: ["8A1", "8A1", "", "7A4", "7A4"] },
-      "Thứ 6": { nghi: "Nghỉ Tết Dương lịch" },
-      "Thứ 7": { sang: ["6A2 coi Công nghệ", "", "", "8A2", "8A2"] }
+      "Thứ 2": { sang: ["6A2 coi Công nghệ", "", "", "8A2", "8A2"] },   // học bù thời khoá biểu thứ 7, 2/1
+      "Thứ 3": { nghi: "Chờ thời khoá biểu" },
+      "Thứ 4": { nghi: "Chờ thời khoá biểu" },
+      "Thứ 5": { nghi: "Chờ thời khoá biểu" },
+      "Thứ 6": { nghi: "Chờ thời khoá biểu" },
+      "Thứ 7": { nghi: "Chờ thời khoá biểu" }
     }
   },
 
